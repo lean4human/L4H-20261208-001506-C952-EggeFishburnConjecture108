@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n=1 the domain contains exactly [1].",
+      "clause": "permutation-domain",
+      "conclusion": "The domain is the set of permutations on [1,n].",
+      "definitions": "List.range' 1 n is exactly 1 through n. List.Perm preserves both length and multiplicities.",
+      "dependencies": "The Mathlib list range and permutation definitions suffice.",
+      "hypotheses": "The length is n and each value in [1,n] occurs once.",
+      "nonvacuity": "The increasing and decreasing lists by construction permute List.range' 1 n.",
+      "quantifiers": "For every positive length n, the candidate one-line list is tested for permutation equivalence.",
+      "scope_and_credit": "This is the ordinary permutation domain used in Egge’s §1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bounds make all three lookups valid. The restriction first has a possible witness at n=3.",
+      "clause": "fishburn-condition",
+      "conclusion": "The prohibited adjacent ascent with a later immediate value predecessor is exactly Egge’s Fishburn bivincular pattern.",
+      "definitions": "getD reads the three in-bounds positions. The negated conjunction is p[i]=p[j]+1 and p[j]+1<p[i+1].",
+      "dependencies": "The predicate takes only List ℕ and uses natural comparisons and bounded getD.",
+      "hypotheses": "p is a permutation of [1,n]. Each allowed pair of indices satisfies the stated bounds.",
+      "nonvacuity": "The permutation 231 violates the restriction. A decreasing permutation satisfies it.",
+      "quantifiers": "All zero-based i,j with i + 1 < j and j < p.length are tested.",
+      "scope_and_credit": "This uses Egge’s definition in §1, p. 1, of arXiv:2208.01484v1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A list shorter than four cannot contain a four-element sublist.",
+      "clause": "classical-occurrence",
+      "conclusion": "An occurrence is equivalent to a four-position subsequence with the prescribed relative order. Any such subsequence defines the required values at ranks 1–4.",
+      "definitions": "All four patterns use ranks 1–4 once each. Strict increase on successive ranks gives their relative order. Sublist allows gaps and preserves order.",
+      "dependencies": "List.foldr, List.map and List.Sublist supply finite list operations. Membership of rank values follows from occurrence for these normalized patterns.",
+      "hypotheses": "The rank range starts at 1 and ends at the maximum rank. Mapped rank values must occur in p.",
+      "nonvacuity": "Each listed pattern occurs in its own four-element list with the identity rank map.",
+      "quantifiers": "For each classical pattern, occurrence quantifies existentially over a rank-value function.",
+      "scope_and_credit": "This is the classical subsequence convention in Egge’s §1, p. 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For lengths 1–3 the four classical avoidance tests are automatic, and the Fishburn test applies at each length.",
+      "clause": "joint-avoidance",
+      "conclusion": "The resulting set is precisely F_n(1324,2143,1423,3124).",
+      "definitions": "The four pattern lists at Target.lean line 28 encode 1324, 2143, 1423 and 3124 in source order.",
+      "dependencies": "The set is finite since it is a subset of the finite list of all permutations of List.range' 1 n.",
+      "hypotheses": "A candidate must permute [1,n], satisfy the Fishburn condition and have no occurrence of each listed classical pattern.",
+      "nonvacuity": "The decreasing permutation belongs to this set for every n≥1.",
+      "quantifiers": "For each candidate permutation the avoidance predicate applies to every member of the fixed list.",
+      "scope_and_credit": "Conjecture 10.8 concerns the joint avoidance class defined using §1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=0 is outside the claim. At n=1 the count is 1 and both sides of the multiplied equality are 6.",
+      "clause": "positive-length-cardinality",
+      "conclusion": "In ℚ multiplication by the nonzero denominator 6 gives 6·count=(n+2)(n²−2n+3). The embedding ℤ→ℚ is injective, giving equivalence to the displayed rational equation.",
+      "definitions": "Set.ncard counts this finite avoidance class. Casts into ℤ precede the polynomial arithmetic.",
+      "dependencies": "Mathlib formalizes finiteness, integer casts and the nonzero-denominator equivalence. Neither of those alignment lemmas establishes the conjectured count.",
+      "hypotheses": "The target retains n≥1 and all four classical patterns alongside the Fishburn condition.",
+      "nonvacuity": "There is an eligible decreasing permutation at each positive length. The first three counts are 1, 2, 5.",
+      "quantifiers": "For every natural n with 1≤n, corresponding to every positive integer length.",
+      "scope_and_credit": "Eric S. Egge posed the single equality in the 2022 preprint. The fixed TrureTuring 10.7 structure can be used for a written deduction. Du–Zhang’s enumerations answer 10.14 and 10.17.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "faba95f27bfe5575760391720848d8bef72219665824b8b6766eb35baa40be20",
+  "repository": "lean4human/L4H-20261208-001506-C952-EggeFishburnConjecture108",
+  "reviewer_operation": "site-review-5yrsb7xnuKEuPii2dovGsn_PaJ1INVyBvIj3qrREprM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The source’s §1 definitions and §10 Conjecture 10.8 give one cardinality equality for all n≥1. The five clauses account for the permutation domain, Fishburn restriction, classical occurrence, conjunction of the four specified avoidances and the count formula. Checking in ℚ with 6≠0 and injectivity of ℤ→ℚ gives both directions. The frozen bilingual statements preserve the same hypotheses, patterns and conclusion.",
+  "source_digest": "d02e1120c8fe2a04c668498e11be3a160551bf75d2138cb2aeab596a54c49f40",
+  "target_id": "proposition"
+}
