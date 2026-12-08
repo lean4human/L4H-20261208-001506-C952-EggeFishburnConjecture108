@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-001506-C952-EggeFishburnConjecture108",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "A permutation $\\pi=\\pi_1\\cdots\\pi_n$ of length $n$ lists the integers $1,\\ldots,n$ once each. It contains a classical pattern $\\sigma$ when some subsequence has the same relative order as $\\sigma$, and avoids $\\sigma$ when there is no such subsequence. A permutation is Fishburn if there are no indices $i,j$ with $1\\le i$, $i+1<j\\le n$, and $\\pi_i=\\pi_j+1<\\pi_{i+1}$.\n\nLet $F_n(1324,2143,1423,3124)$ be the set of Fishburn permutations of length $n$ that avoid all four classical patterns $1324,2143,1423,3124$. For every integer $n\\ge1$, prove\n$$\n\\lvert F_n(1324,2143,1423,3124)\\rvert=\\frac{(n+2)(n^2-2n+3)}{6}.\n$$",
+          "title": "Egge’s Conjecture 10.8 on Fishburn permutations avoiding 1324, 2143, 1423, and 3124",
+          "value": "The conjecture gives a cubic enumeration for the common intersection of the three Fishburn avoidance classes in Conjecture 10.7."
+        },
+        "zh": {
+          "statement": "长为 $n$ 的置换 $\\pi=\\pi_1\\cdots\\pi_n$ 将整数 $1,\\ldots,n$ 各排列一次。若置换含有一个与经典模式 $\\sigma$ 相对大小次序相同的子序列，就称它包含 $\\sigma$，否则称它避免 $\\sigma$。若不存在满足 $1\\le i$、$i+1<j\\le n$ 和 $\\pi_i=\\pi_j+1<\\pi_{i+1}$ 的下标 $i,j$，则称 $\\pi$ 为 Fishburn 置换。\n\n记 $F_n(1324,2143,1423,3124)$ 为同时避免经典模式 $1324,2143,1423,3124$ 的长为 $n$ 的 Fishburn 置换的集合。证明对每个整数 $n\\ge1$ 都有\n$$\n\\lvert F_n(1324,2143,1423,3124)\\rvert=\\frac{(n+2)(n^2-2n+3)}{6}.\n$$",
+          "title": "Egge 关于同时避免 1324、2143、1423、3124 的 Fishburn 置换的猜想 10.8",
+          "value": "这一猜想给出猜想 10.7 中三个 Fishburn 模式避免类的共同交集的三次计数公式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Eric S. Egge"
+        ],
+        "locator": "§10, Conjecture 10.8, p. 36. §1, pp. 1 and 3, defines Fishburn permutations and classical pattern avoidance.",
+        "path": "README.md",
+        "prior_credit": "Eric S. Egge proposed this enumeration in Conjecture 10.8 of the 2022 preprint. The neighboring Conjecture 10.7 counts classes defined by three of the four patterns. TrureTuring formalized those triple-avoidance counts and the structural lemma cited below. Du and Zhang (2024) proved Egge’s Conjectures 10.14 and 10.17, which concern classes with a 321 restriction.\n\nEric S. Egge 在 2022 年预印本的猜想 10.8 中提出该计数公式。相邻的猜想 10.7 对四个模式中取三个所定义的类计数。TrureTuring 形式化证明了这些三模式计数和下引结构引理。Du 与 Zhang（2024）证明了含 321 限制的猜想 10.14 和 10.17。",
+        "revision": "86b601d66571d3262a72a9834facdf7c84d1ed9e",
+        "sha256": "d02e1120c8fe2a04c668498e11be3a160551bf75d2138cb2aeab596a54c49f40"
+      },
+      "state": "preparing",
+      "target_digest": "1233ba8333c179c2d2e9b03bf0a4fb3111ff19c72e4730455432cf64b28cc426"
+    }
+  }
 }
