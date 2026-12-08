@@ -24,6 +24,30 @@
           "value": "这一猜想给出猜想 10.7 中三个 Fishburn 模式避免类的共同交集的三次计数公式。"
         }
       },
+      "review": {
+        "boundary_cases": "At lengths 1–3 classical occurrences are impossible. The Fishburn test uses three in-bounds indices and first can exclude a candidate at length 3. Positive lengths start at 1. Casting n to ℤ before polynomial operations preserves ordinary subtraction.",
+        "correspondence": {
+          "conclusion": "The count is (n+2)(n²−2n+3)/6. Lean writes the equivalent equality after multiplying by 6 in ℤ.",
+          "correspondence": "List.Perm preserves each value exactly once. Shift the one-based indices down by one. Use strict rank comparisons for classical occurrences and finite Set.ncard for the count. The ℤ to ℚ embedding and 6≠0 establish the formula equivalence.",
+          "definitions": "Permutations are one-line lists of [1,n]. The adjacent ascent with its later predecessor is excluded. Each classical occurrence uses increasing rank values in a sublist.",
+          "hypotheses": "n≥1. The counted permutations satisfy the Fishburn condition and avoid 1324, 2143, 1423 and 3124 simultaneously.",
+          "reviewer": "site-review-5yrsb7xnuKEuPii2dovGsn_PaJ1INVyBvIj3qrREprM",
+          "scope": "The target covers the single formula for all positive lengths in Conjecture 10.8.",
+          "source_statement": "Eric S. Egge, Pattern-Avoiding Fishburn Permutations and Ascent Sequences, arXiv:2208.01484v1, §10, Conjecture 10.8, p. 36, with definitions at §1, pp. 1 and 3."
+        },
+        "dependencies": "The target imports Mathlib and defines its own predicates. Finiteness follows from the list of permutations. The proof of alignment uses integer-to-rational casts and division by 6.",
+        "domains": "Positive integer lengths use n : ℕ with 1≤n. Every counted object is a permutation of List.range' 1 n. All pattern ranks lie in [1,4].",
+        "evidence": {
+          "audit_sha256": "6c707532f62504f6e47f50b0e8155a0be655d40d225550942ced5554366dc92c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "faba95f27bfe5575760391720848d8bef72219665824b8b6766eb35baa40be20"
+        },
+        "nonvacuity": "The decreasing permutation witnesses nonempty avoidance classes. The pattern 231 at n=3 witnesses a prohibited Fishburn occurrence.",
+        "preparer": "site-publication-86b601d66571d3262a72a9834facdf7c84d1ed9e",
+        "reviewer": "site-review-5yrsb7xnuKEuPii2dovGsn_PaJ1INVyBvIj3qrREprM",
+        "source_sha256": "d02e1120c8fe2a04c668498e11be3a160551bf75d2138cb2aeab596a54c49f40",
+        "target_digest": "1233ba8333c179c2d2e9b03bf0a4fb3111ff19c72e4730455432cf64b28cc426"
+      },
       "source": {
         "authors": [
           "Eric S. Egge"
@@ -34,7 +58,7 @@
         "revision": "86b601d66571d3262a72a9834facdf7c84d1ed9e",
         "sha256": "d02e1120c8fe2a04c668498e11be3a160551bf75d2138cb2aeab596a54c49f40"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1233ba8333c179c2d2e9b03bf0a4fb3111ff19c72e4730455432cf64b28cc426"
     }
   }

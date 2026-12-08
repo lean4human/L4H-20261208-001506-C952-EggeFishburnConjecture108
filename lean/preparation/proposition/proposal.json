@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "lists the integers $1,\\ldots,n$ once each.",
+      "id": "permutation-domain",
+      "lean_fragment": "p.Perm (List.range' 1 n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A permutation is Fishburn if there are no indices $i,j$ with $1\\le i$, $i+1<j\\le n$, and $\\pi_i=\\pi_j+1<\\pi_{i+1}$.",
+      "id": "fishburn-condition",
+      "lean_fragment": "def EggeFishburnTenEight.isFishburn (p : List ℕ) : Prop :=\n  ∀ i j, i + 1 < j → j < p.length →\n    ¬ (p.getD i 0 = p.getD j 0 + 1 ∧ p.getD j 0 + 1 < p.getD (i + 1) 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It contains a classical pattern $\\sigma$ when some subsequence has the same relative order as $\\sigma$, and avoids $\\sigma$ when there is no such subsequence.",
+      "id": "classical-occurrence",
+      "lean_fragment": "def EggeFishburnTenEight.occurs (pattern p : List ℕ) : Prop :=\n  let ranks := pattern.foldr max 0\n  ∃ value : ℕ → ℕ,\n    (∀ r, 1 ≤ r → r < ranks → value r < value (r + 1)) ∧\n    (∀ r, 1 ≤ r → r ≤ ranks → value r ∈ p) ∧\n    (pattern.map value).Sublist p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "that avoid all four classical patterns $1324,2143,1423,3124$",
+      "id": "joint-avoidance",
+      "lean_fragment": "def EggeFishburnTenEight.avoiders (n : ℕ) (patterns : List (List ℕ)) : Set (List ℕ) :=\n  {p | p.Perm (List.range' 1 n) ∧ EggeFishburnTenEight.isFishburn p ∧\n    ∀ pattern ∈ patterns, ¬ EggeFishburnTenEight.occurs pattern p}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $F_n(1324,2143,1423,3124)$ be the set of Fishburn permutations of length $n$ that avoid all four classical patterns $1324,2143,1423,3124$. For every integer $n\\ge1$, prove\n$$\n\\lvert F_n(1324,2143,1423,3124)\\rvert=\\frac{(n+2)(n^2-2n+3)}{6}.\n$$",
+      "id": "positive-length-cardinality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →\n    let count := (EggeFishburnTenEight.avoiders n\n      [[1, 3, 2, 4], [2, 1, 4, 3], [1, 4, 2, 3], [3, 1, 2, 4]]).ncard\n    (6 : ℤ) * (count : ℤ) = ((n : ℤ) + 2) * ((n : ℤ)^2 - 2 * (n : ℤ) + 3)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-86b601d66571d3262a72a9834facdf7c84d1ed9e",
+  "reading": {
+    "en": {
+      "contribution": "Conjecture 10.8 proposes one cubic count for all positive lengths with the joint Fishburn and four classical avoidance restrictions.",
+      "credit": "Eric S. Egge posed Conjecture 10.8 in arXiv:2208.01484v1 (2022), §10, p. 36. TrureTuring's pinned work formalizes the 10.7 structure used in the written deduction. Du and Zhang prove the separate Conjectures 10.14 and 10.17.",
+      "motivation": "Count the common intersection of the three Fishburn avoidance classes in the neighboring Conjecture 10.7.",
+      "statement": "A permutation $\\pi=\\pi_1\\cdots\\pi_n$ of length $n$ lists the integers $1,\\ldots,n$ once each. It contains a classical pattern $\\sigma$ when some subsequence has the same relative order as $\\sigma$, and avoids $\\sigma$ when there is no such subsequence. A permutation is Fishburn if there are no indices $i,j$ with $1\\le i$, $i+1<j\\le n$, and $\\pi_i=\\pi_j+1<\\pi_{i+1}$.\n\nLet $F_n(1324,2143,1423,3124)$ be the set of Fishburn permutations of length $n$ that avoid all four classical patterns $1324,2143,1423,3124$. For every integer $n\\ge1$, prove\n$$\n\\lvert F_n(1324,2143,1423,3124)\\rvert=\\frac{(n+2)(n^2-2n+3)}{6}.\n$$",
+      "title": "Egge’s Conjecture 10.8 on Fishburn permutations avoiding 1324, 2143, 1423, and 3124"
+    },
+    "zh": {
+      "contribution": "猜想 10.8 对每个正整数长度提出一个三次计数公式，同时保留 Fishburn 条件和四项经典模式避免。",
+      "credit": "Eric S. Egge 在 2022 年预印本 arXiv:2208.01484v1 第 10 节第 36 页提出本猜想。书面推导使用 TrureTuring 固定提交中对 10.7 的结构定理。Du 与 Zhang 证明了猜想 10.14 和 10.17。",
+      "motivation": "计数相邻猜想 10.7 所列三个 Fishburn 模式避免类的共同交集。",
+      "statement": "长为 $n$ 的置换 $\\pi=\\pi_1\\cdots\\pi_n$ 将整数 $1,\\ldots,n$ 各排列一次。若置换含有一个与经典模式 $\\sigma$ 相对大小次序相同的子序列，就称它包含 $\\sigma$，否则称它避免 $\\sigma$。若不存在满足 $1\\le i$、$i+1<j\\le n$ 和 $\\pi_i=\\pi_j+1<\\pi_{i+1}$ 的下标 $i,j$，则称 $\\pi$ 为 Fishburn 置换。\n\n记 $F_n(1324,2143,1423,3124)$ 为同时避免经典模式 $1324,2143,1423,3124$ 的长为 $n$ 的 Fishburn 置换的集合。证明对每个整数 $n\\ge1$ 都有\n$$\n\\lvert F_n(1324,2143,1423,3124)\\rvert=\\frac{(n+2)(n^2-2n+3)}{6}.\n$$",
+      "title": "Egge 关于同时避免 1324、2143、1423、3124 的 Fishburn 置换的猜想 10.8"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-001506-C952-EggeFishburnConjecture108",
+  "review_scope": {
+    "boundary_cases": "At lengths 1–3 classical occurrences are impossible. The Fishburn test uses three in-bounds indices and first can exclude a candidate at length 3. Positive lengths start at 1. Casting n to ℤ before polynomial operations preserves ordinary subtraction.",
+    "correspondence": {
+      "conclusion": "The count is (n+2)(n²−2n+3)/6. Lean writes the equivalent equality after multiplying by 6 in ℤ.",
+      "correspondence": "List.Perm preserves each value exactly once. Shift the one-based indices down by one. Use strict rank comparisons for classical occurrences and finite Set.ncard for the count. The ℤ to ℚ embedding and 6≠0 establish the formula equivalence.",
+      "definitions": "Permutations are one-line lists of [1,n]. The adjacent ascent with its later predecessor is excluded. Each classical occurrence uses increasing rank values in a sublist.",
+      "hypotheses": "n≥1. The counted permutations satisfy the Fishburn condition and avoid 1324, 2143, 1423 and 3124 simultaneously.",
+      "reviewer": "site-review-5yrsb7xnuKEuPii2dovGsn_PaJ1INVyBvIj3qrREprM",
+      "scope": "The target covers the single formula for all positive lengths in Conjecture 10.8.",
+      "source_statement": "Eric S. Egge, Pattern-Avoiding Fishburn Permutations and Ascent Sequences, arXiv:2208.01484v1, §10, Conjecture 10.8, p. 36, with definitions at §1, pp. 1 and 3."
+    },
+    "dependencies": "The target imports Mathlib and defines its own predicates. Finiteness follows from the list of permutations. The proof of alignment uses integer-to-rational casts and division by 6.",
+    "domains": "Positive integer lengths use n : ℕ with 1≤n. Every counted object is a permutation of List.range' 1 n. All pattern ranks lie in [1,4].",
+    "nonvacuity": "The decreasing permutation witnesses nonempty avoidance classes. The pattern 231 at n=3 witnesses a prohibited Fishburn occurrence.",
+    "preparer": "site-publication-86b601d66571d3262a72a9834facdf7c84d1ed9e",
+    "reviewer": "site-review-5yrsb7xnuKEuPii2dovGsn_PaJ1INVyBvIj3qrREprM",
+    "source_sha256": "d02e1120c8fe2a04c668498e11be3a160551bf75d2138cb2aeab596a54c49f40",
+    "target_digest": "1233ba8333c179c2d2e9b03bf0a4fb3111ff19c72e4730455432cf64b28cc426"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Eric S. Egge"
+    ],
+    "locator": "§10, Conjecture 10.8, p. 36. §1, pp. 1 and 3, defines Fishburn permutations and classical pattern avoidance.",
+    "path": "README.md",
+    "prior_credit": "Eric S. Egge proposed this enumeration in Conjecture 10.8 of the 2022 preprint. The neighboring Conjecture 10.7 counts classes defined by three of the four patterns. TrureTuring formalized those triple-avoidance counts and the structural lemma cited below. Du and Zhang (2024) proved Egge’s Conjectures 10.14 and 10.17, which concern classes with a 321 restriction.\n\nEric S. Egge 在 2022 年预印本的猜想 10.8 中提出该计数公式。相邻的猜想 10.7 对四个模式中取三个所定义的类计数。TrureTuring 形式化证明了这些三模式计数和下引结构引理。Du 与 Zhang（2024）证明了含 321 限制的猜想 10.14 和 10.17。",
+    "revision": "86b601d66571d3262a72a9834facdf7c84d1ed9e",
+    "sha256": "d02e1120c8fe2a04c668498e11be3a160551bf75d2138cb2aeab596a54c49f40"
+  },
+  "source_digest": "d02e1120c8fe2a04c668498e11be3a160551bf75d2138cb2aeab596a54c49f40",
+  "sources": {
+    "README.md": {
+      "sha256": "d02e1120c8fe2a04c668498e11be3a160551bf75d2138cb2aeab596a54c49f40"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The forbidden Fishburn pattern uses adjacent positions (i,i+1) and a\nlater position (j). Positions in this list are zero-based. -/\ndef EggeFishburnTenEight.isFishburn (p : List ℕ) : Prop :=\n  ∀ i j, i + 1 < j → j < p.length →\n    ¬ (p.getD i 0 = p.getD j 0 + 1 ∧ p.getD j 0 + 1 < p.getD (i + 1) 0)\n\n/-- A pattern occurs when its ranks, replaced by increasing values, form a\nsubsequence of the permutation in the order prescribed by the pattern. -/\ndef EggeFishburnTenEight.occurs (pattern p : List ℕ) : Prop :=\n  let ranks := pattern.foldr max 0\n  ∃ value : ℕ → ℕ,\n    (∀ r, 1 ≤ r → r < ranks → value r < value (r + 1)) ∧\n    (∀ r, 1 ≤ r → r ≤ ranks → value r ∈ p) ∧\n    (pattern.map value).Sublist p\n\n/-- Fishburn permutations of (1,\\ldots,n) avoiding every listed classical pattern. -/\ndef EggeFishburnTenEight.avoiders (n : ℕ) (patterns : List (List ℕ)) : Set (List ℕ) :=\n  {p | p.Perm (List.range' 1 n) ∧ EggeFishburnTenEight.isFishburn p ∧\n    ∀ pattern ∈ patterns, ¬ EggeFishburnTenEight.occurs pattern p}\n\n/-- Eric S. Egge, arXiv:2208.01484v1, Conjecture 10.8. The denominator 6 is\ncleared in the integers. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →\n    let count := (EggeFishburnTenEight.avoiders n\n      [[1, 3, 2, 4], [2, 1, 4, 3], [1, 4, 2, 3], [3, 1, 2, 4]]).ncard\n    (6 : ℤ) * (count : ℤ) = ((n : ℤ) + 2) * ((n : ℤ)^2 - 2 * (n : ℤ) + 3)\n",
+    "state": "preparing",
+    "target_digest": "1233ba8333c179c2d2e9b03bf0a4fb3111ff19c72e4730455432cf64b28cc426"
+  },
+  "target_id": "proposition"
+}
